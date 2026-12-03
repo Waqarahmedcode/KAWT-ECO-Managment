@@ -1,6 +1,6 @@
 # Simple Lab staff portal
 
-3 December 2026. Staff URL: `/lab/login`. Office administrators continue using `/login` and the existing central dashboard. The sign-in URL contains no email, password or session. Browser autofill belongs to the local device; the Staff ID form starts empty, requests no autocomplete and rejects email-shaped IDs.
+3 December 2026. Staff URL: `/lab/login`. Office administrators continue using `/login` and the existing central dashboard. The sign-in URL contains no email, password or session. Browser autofill belongs to the local device; the Staff ID form starts empty, keeps fields read-only until user interaction, requests that saved passwords not be applied and rejects email-shaped IDs. Restoring a cached page clears both fields. Browser/password-manager suggestions can still depend on the device; the application does not embed administrator credentials.
 
 ## Administrator workflow
 
