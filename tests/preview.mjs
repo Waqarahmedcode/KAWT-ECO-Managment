@@ -16,7 +16,9 @@ try {
  const page=await context.newPage();const errors=[];const writes=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('request',r=>{if(new URL(r.url()).origin===new URL(base).origin&&new URL(r.url()).pathname.startsWith('/api/')&&!['GET','HEAD','OPTIONS'].includes(r.method()))writes.push(r.url())});
- await page.goto(base+'/');await page.waitForURL('**/preview');
+ await page.goto(base+'/');await page.waitForURL('**/login');
+ pass('public root opens staff sign-in for an anonymous visitor');
+ await page.goto(base+'/preview');
  await page.getByRole('heading',{name:'Humanitarian impact at a glance'}).waitFor();
  await page.getByText('SOURCE PREVIEW · READ ONLY',{exact:true}).waitFor();
  let text=await page.locator('body').innerText();
@@ -24,7 +26,7 @@ try {
  await page.locator('.recharts-pie-sector').first().waitFor();
  await page.evaluate(()=>document.fonts.ready);
  await page.screenshot({path:path.join(output,'public-desktop.png'),fullPage:true});
- pass('public root opens the explicit read-only preview and source totals match');
+ pass('explicit read-only preview opens and source totals match');
  await page.getByRole('button',{name:'18-Camp Programme',exact:true}).click();
  const rows=page.locator('tbody tr');assert.equal(await rows.count(),12);
  const ids=await rows.locator('td:first-child').allTextContents();
@@ -53,7 +55,7 @@ try {
   api=await request.newContext({baseURL:base});
   const signed=await api.post('/api/auth/session',{data:{action:'signin',email:admin.email,password:admin.password}});assert.equal(signed.status(),200);
   const staff=await browser.newContext({storageState:await api.storageState(),viewport:{width:1440,height:1100}});
-  const p=await staff.newPage();await p.goto(base+'/dashboard');await p.getByRole('heading',{name:'Humanitarian impact at a glance'}).waitFor();
+  const p=await staff.newPage();await p.goto(base+'/');await p.waitForURL('**/dashboard');await p.getByRole('heading',{name:'Humanitarian impact at a glance'}).waitFor();
   assert(!(await p.locator('body').innerText()).includes('SOURCE PREVIEW · READ ONLY'));
   await p.getByText(/Loading your authorized records/).waitFor({state:'hidden'});
   await p.locator('.recharts-bar-rectangle').first().waitFor();
