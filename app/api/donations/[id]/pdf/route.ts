@@ -2,6 +2,7 @@ import { actorTransaction,workspaceError } from '@/lib/actor-db';
 import { getPool } from '@/lib/db';
 import { receiptPdf } from '@/server/receipt-pdf';
 import { verifyDocumentToken } from '@/server/document-access';
+import { readBrandLogo } from '@/lib/branding-server';
 export const dynamic='force-dynamic';
 export async function GET(request:Request,{params}:{params:Promise<{id:string}>}){
  try{
@@ -13,7 +14,7 @@ export async function GET(request:Request,{params}:{params:Promise<{id:string}>}
   if(!record)return new Response('Not found',{status:404});
   const certificate=url.searchParams.get('certificate')==='true'?(await getPool().query('select * from public.donation_certificates where donation_id=$1',[id])).rows[0]:undefined;
   if(url.searchParams.get('certificate')==='true'&&(!certificate||record.status!=='confirmed'||Number(record.refunded_minor_units)!==0))return Response.json({error:'A valid authorized certificate is not available'},{status:409});
-  const pdf=await receiptPdf(record,certificate);
+  const pdf=await receiptPdf(record,certificate,await readBrandLogo());
   return new Response(Buffer.from(pdf),{headers:{'Content-Type':'application/pdf','Content-Disposition':`attachment; filename="KAWT-${certificate?'certificate':'receipt'}-${id}.pdf"`,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'}});
  }catch(error){return workspaceError(error)}
 }
