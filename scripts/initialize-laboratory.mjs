@@ -27,7 +27,10 @@ try {
   for (const file of pending) {
    const sql = readFileSync(new URL(file, directory), 'utf8');
    const tables = [...sql.matchAll(/create\s+table\s+public\.(\w+)/gi)].map(m => m[1]);
-   const functions = [...sql.matchAll(/create\s+(?:or\s+replace\s+)?function\s+public\.(\w+)/gi)].map(m => m[1]);
+   const functions = [...sql.matchAll(/create\s+function\s+public\.(\w+)/gi)].map(m => m[1]);
+   // Only these existing authorization helpers may be deliberately upgraded.
+   const replacements = [...sql.matchAll(/create\s+or\s+replace\s+function\s+public\.(\w+)/gi)].map(m => m[1]);
+   if (replacements.some(name => !['kawt_lab_allowed','kawt_lab_scope_allowed'].includes(name))) throw Object.assign(new Error(), { code: 'LAB_REPLACEMENT_REQUIRES_REVIEW' });
    const collision = (await client.query("select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname=any($1::text[]) union all select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname=any($2::text[])", [tables, functions])).rowCount;
    if (collision) throw Object.assign(new Error(), { code: 'LAB_OBJECT_COLLISION_REQUIRES_REVIEW' });
    await client.query(sql);

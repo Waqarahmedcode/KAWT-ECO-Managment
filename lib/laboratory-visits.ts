@@ -2,7 +2,7 @@ import { z } from 'zod';
 import catalogue from '@/data/laboratory-catalogue.json';
 import { labShifts, validDate, type LabShift, type LabPayload } from './laboratory';
 
-export const visitReferrals = ['IN_HOUSE', 'MOU', 'URGENT_CARE', 'EXTERNAL'] as const;
+export const visitReferrals = ['IN_HOUSE', 'MOU', 'URGENT_CARE', 'EXTERNAL', 'WALK_IN'] as const;
 export const visitCategories = ['paid', 'free', 'subsidized', 'panel'] as const;
 export const testLabels = new Set(catalogue.map(test => test.label));
 const amount = z.number().int().min(0).max(100_000_000_000).nullable();

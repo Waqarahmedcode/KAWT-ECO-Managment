@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 export const inputClass='mt-1 w-full min-w-0 rounded-lg border border-emerald-900/20 bg-white p-2.5 text-sm';
 export const buttonClass='inline-block rounded-lg border border-emerald-900/20 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40';
-export const panelClass='rounded-xl border border-emerald-900/10 bg-white p-5';
+export const panelClass='rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-sm';
 export async function operationApi(path:string,value?:unknown){
  const r=await fetch(path,value===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value),cache:'no-store'});
  const data=await r.json();if(!r.ok)throw Error(data.error??'Unable to complete request');return data;

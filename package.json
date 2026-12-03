@@ -24,7 +24,8 @@
     "backend:bootstrap-admin": "node --conditions=react-server --import tsx scripts/bootstrap-first-admin.mjs",
     "backend:doctor-schedule": "node --import tsx scripts/import-doctor-schedule.mjs",
     "backend:lab-initialize": "node --import tsx scripts/initialize-laboratory.mjs",
-    "test:pharmacy": "node tests/pharmacy-workflow.mjs"
+    "test:pharmacy": "node tests/pharmacy-workflow.mjs",
+    "test:lab-staff": "node tests/lab-staff-accounts.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

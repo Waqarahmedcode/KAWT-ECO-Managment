@@ -1,5 +1,11 @@
 # KAWT — Start here / project handoff
 
+## Current addition — 3 December 2026
+
+Resume current `main`, not the historical checkout/revision below. Independent Pharmacy and shared branding are documented in `docs/PHARMACY-STORE.md` and `docs/BRANDING-NAVIGATION.md`. The simple Lab Staff ID portal, administrator reset/disable, duty records and referral options are documented in `docs/LAB-STAFF-IDS.md`. Staff URL remains `/lab/login`; office access remains `/login`. Check the current deployment and credential-management readiness before treating an older checkpoint as live evidence.
+
+## Historical checkpoint
+
 Updated: 24 November 2026. This is the continuation checkpoint for a new chat.
 
 ## Repository and live system
