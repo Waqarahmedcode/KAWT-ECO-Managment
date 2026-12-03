@@ -5,7 +5,7 @@ import type { AppRole } from '@/lib/auth';
 import { departmentNames,type Department } from '@/lib/departments';
 import { OperationsShell,operationApi,inputClass,buttonClass,panelClass } from './Shared';
 type Grant={user_id:string;department:Department;access:'operator'|'viewer';active:boolean;revision:number;email:string};
-type Directory={actor:{role:AppRole};grants:Grant[];lab:{active:boolean}|null};
+type Directory={actor:{role:AppRole};grants:Grant[];lab:{active:boolean}|null;pharmacy:{active:boolean}|null};
 export default function DepartmentDirectory(){
  const [data,setData]=useState<Directory|null>(null),[grants,setGrants]=useState<Grant[]>([]),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[truncated,setTruncated]=useState(false);
  const [email,setEmail]=useState(''),[department,setDepartment]=useState<Department>('opd'),[access,setAccess]=useState('operator');
@@ -16,10 +16,11 @@ export default function DepartmentDirectory(){
  const role=data?.actor.role,admin=role==='admin',general=!!role&&['admin','camp_manager','doctor','pharmacist'].includes(role),manager=!!role&&['admin','camp_manager'].includes(role);
  const links=[
   {title:'Laboratory',description:'Patient/test entry and saved performance reports.',href:'/lab/visits',show:admin||(role==='donor'&&data?.lab?.active)},
+  {title:'Khidmat-e-Alam Pharmacy',description:'Independent store: generic/brand inventory, ERP source reports and pharmacy finance.',href:'/pharmacy',show:admin||role==='pharmacist'||(role==='donor'&&data?.pharmacy?.active)},
   ...(['opd','urgent-care'] as Department[]).map(d=>({title:departmentNames[d],description:d==='opd'?'Doctor-linked visits, welfare panels and shift performance.':'Emergency encounters, services and welfare reporting. No admissions.',href:'/departments/'+d,show:admin||data?.grants.some(g=>g.department===d&&g.active)})),
   {title:'Medical Centre schedules',description:'Separate OPD and Urgent Care doctor rosters and reference details.',href:'/medical-centre',show:!!role&&['admin','camp_manager','doctor'].includes(role)},
   {title:'Camp operations',description:'Camp programme, intake and reports.',href:'/dashboard?section=camps',show:general},
-  {title:'Camp pharmacy',description:'Existing camp stock and dispensing. Independent pharmacy store workflow is pending.',href:'/dashboard?section=pharmacy',show:!!role&&['admin','camp_manager','pharmacist'].includes(role)},
+  {title:'Camp pharmacy',description:'Camp project stock and patient dispensing. Independent pharmacy store records are kept separately.',href:'/dashboard?section=pharmacy',show:!!role&&['admin','camp_manager','pharmacist'].includes(role)},
   {title:'WASH and resilience',description:'Water projects, readings and community activities.',href:'/dashboard?section=wash',show:manager},
   {title:'Finance',description:'Existing Zakat/general camp ledgers and reconciled records.',href:'/dashboard?section=finance',show:manager},
   {title:'Lead Management',description:'Consent, assignment, follow-ups and verified donor conversion.',href:'/leads',show:admin},

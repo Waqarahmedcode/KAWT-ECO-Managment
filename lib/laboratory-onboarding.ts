@@ -24,6 +24,6 @@ export type LabGrant = {
  active: boolean; laboratory_name: string; revision: number; changed_at: string;
 };
 export type AccessChange = { entity_kind: string; action: string; changed_at: string; email: string | null; previous: Record<string, unknown> | null; current_value: Record<string, unknown> };
-export function departmentSignupRedirect(origin: string) {
- const url = new URL('/auth/callback', origin);url.searchParams.set('next', '/lab/access');return url.toString();
+export function departmentSignupRedirect(origin: string,next='/lab/access') {
+ const url = new URL('/auth/callback', origin);url.searchParams.set('next', next);return url.toString();
 }

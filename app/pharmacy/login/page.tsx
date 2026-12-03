@@ -1,0 +1,13 @@
+'use client';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { inputClass,buttonClass } from '@/components/operations/Shared';
+export default function PharmacyLogin(){
+ const router=useRouter();const [signup,setSignup]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[name,setName]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ async function submit(event:React.FormEvent){event.preventDefault();setBusy(true);setMessage('');try{
+  const response=await fetch('/api/auth/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:signup?'signup':'signin',email,password,entrypoint:'pharmacy',...(signup?{full_name:name}:{})})});const data=await response.json();if(!response.ok)throw Error(data.error);
+  if(!data.authenticated){setMessage('Confirm your email, then sign in and request pharmacy access. An administrator must approve your account.');return;}
+  router.replace('/pharmacy');router.refresh();
+ }catch(error){setMessage((error as Error).message);}finally{setBusy(false);}}
+ return <main className="mx-auto max-w-lg px-4 py-10"><section className="rounded-2xl border bg-white p-6 text-emerald-950"><p className="text-xs font-bold uppercase tracking-widest">Khidmat-e-Alam Pharmacy</p><h1 className="mt-3 font-serif text-3xl">Pharmacy staff access</h1><p className="my-4 text-sm text-slate-600">Separate pharmacy inventory and ERP reports. Signup grants no department or general staff rights.</p><div className="mb-5 flex gap-2"><button className={buttonClass} onClick={()=>setSignup(false)}>Sign in</button><button className={buttonClass} onClick={()=>setSignup(true)}>Create staff account</button></div><form onSubmit={submit} className="space-y-4">{signup&&<label className="block">Full name<input required minLength={2} maxLength={140} className={inputClass} value={name} onChange={e=>setName(e.target.value)} autoComplete="name"/></label>}<label className="block">Work email<input required type="email" className={inputClass} value={email} onChange={e=>setEmail(e.target.value)} autoComplete="username"/></label><label className="block">Password<input required type="password" minLength={12} maxLength={200} className={inputClass} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={signup?'new-password':'current-password'}/></label><button disabled={busy} className={buttonClass+' bg-emerald-900 text-white'}>{busy?'Please wait…':signup?'Create account':'Open pharmacy'}</button></form>{message&&<p role="status" className="mt-4 text-sm">{message}</p>}</section></main>;
+}

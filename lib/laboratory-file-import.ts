@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { parseLabCsv, parseLabJson, parseLabPerformanceText, parseLabSheets, type ImportedLabDraft, type ImportContext } from './laboratory-import';
 import { recognizeLabImage } from './laboratory-ocr';
 
-function safeWorkbook(buffer: Buffer) {
+export function safeWorkbook(buffer: Buffer) {
  // Bound declared ZIP expansion before any spreadsheet decompression.
  let end=-1;
  for(let i=buffer.length-22;i>=Math.max(0,buffer.length-65558);i--)if(buffer.readUInt32LE(i)===0x06054b50){end=i;break;}

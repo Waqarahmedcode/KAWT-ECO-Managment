@@ -34,6 +34,11 @@ async function withWorker<T>(operation: (worker: OcrWorker) => Promise<T>, budge
  try { return await Promise.race([ready.then(async value => { worker = value;return operation(value); }), timeout]); }
  finally { if (timer) clearTimeout(timer);if (worker) await worker.terminate().catch(() => {});else void ready.then(value => value.terminate()).catch(() => {}); }
 }
+export async function recognizeDocumentImage(buffer:Buffer,budgetMs=45000){
+ const dimensions=imageDimensions(buffer);
+ if(!dimensions.width||!dimensions.height||dimensions.width*dimensions.height>20_000_000)throw new Error('Use a readable image smaller than 20 megapixels.');
+ return withWorker(async worker=>{const result=await worker.recognize(buffer);return {text:result.data.text,confidence:result.data.confidence};},budgetMs);
+}
 export async function recognizeLabImage(buffer: Buffer, source: string, context: ImportContext, budgetMs = 45000): Promise<ImportedLabDraft> {
  const dimensions = imageDimensions(buffer);
  if (!dimensions.width || !dimensions.height || dimensions.width * dimensions.height > 20_000_000) throw new Error('Image ki resolution bohat bari hai; readable smaller scan use karein');

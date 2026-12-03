@@ -11,5 +11,5 @@ export default async function LabVisitsPage() {
   if (error instanceof Error && error.message === 'FORBIDDEN') redirect('/lab/access');
   return <main className="mx-auto max-w-xl p-8"><h1 className="font-serif text-3xl">Lab access darkar hai</h1><p className="mt-4">Administrator se is department ka access hasil karein.</p></main>;
  }
- return <LabPatientPortal access={actor.access} laboratoryName={actor.laboratory_name} serverNow={new Date().toISOString()} initialId={randomUUID()} />;
+ return <LabPatientPortal access={actor.access} staffName={actor.staff_name} laboratoryName={actor.laboratory_name} serverNow={new Date().toISOString()} initialId={randomUUID()} />;
 }
